@@ -86,3 +86,4 @@ This can be achieved in two different ways:
 ## Software and Libraries
 
 - [Redpand](https://docs.redpanda.com/home/) - Redpanda is an event streaming platform: it provides the infrastructure for streaming real-time data.
+- [Confluence Kafka API - SDK Documentation](https://docs.confluent.io/platform/current/clients/confluent-kafka-python/html/index.html) - Python client for Apache Kafka.
