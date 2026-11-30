@@ -1,0 +1,14 @@
+data_engineering/streaming/experiments/real-time-streaming-ingestion-lab/setup_topics.py
+  h_68a16e6033d539 2,10,12-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "746ccb2f80503fc43db36b3b55f6fc33c502d8db",
+  "prompts": {},
+  "humans": {
+    "h_68a16e6033d539": {
+      "author": "Simone Porreca <porrecasimone@gmail.com>"
+    }
+  }
+}
