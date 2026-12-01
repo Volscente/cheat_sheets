@@ -21,3 +21,12 @@ With num_partitions=3, "raw-events" is split into three separate queues (Partiti
 The replication factor determines how many copies of each partition exist across different Kafka brokers in your cluster.
 
 It is used for Fault Tolerance.
+
+## RPK (Redpanda Command Line Interface)
+
+### Commands
+
+```bash
+# Retrieve the list of topics 
+rpk topic list
+```

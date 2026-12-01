@@ -1,5 +1,5 @@
 """
-Define a simple admin with topics in Apache Kafka.
+Define a simple Kafka Client Admin that creates topics in Apache Kafka.
 """
 
 # Import Standard Libraries
