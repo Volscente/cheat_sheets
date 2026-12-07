@@ -20,9 +20,9 @@ def delivery_report(err, msg):
     Callback for the producer upon sending messages.
     """
     if err is not None:
-        print(f"{msg.key()} - {msg.partition()} - {msg.offset()}")
+        print(f"Delivery failed on reading for {msg.key().decode('utf8')}: {err}")
     else:
-        print(f"Temp reading for {msg.key()} produced to {msg.topic()}")
+        print(f"{msg.key().decode('utf8')} - {msg.partition()} - {msg.offset()}")
 
 
 # List of entities

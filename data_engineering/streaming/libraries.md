@@ -29,4 +29,7 @@ It is used for Fault Tolerance.
 ```bash
 # Retrieve the list of topics 
 rpk topic list
+
+# Inside a Docker command
+docker container exec -it redpanda-dev rpk topic list
 ```
