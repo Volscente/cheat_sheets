@@ -1,0 +1,16 @@
+data_engineering/streaming/experiments/real-time-streaming-ingestion-lab/docker-compose.yml
+  h_68a16e6033d539 13-15
+data_engineering/streaming/introduction.md
+  h_68a16e6033d539 102-103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "717108ab75cb272763d3fd239b2b714ea591b682",
+  "prompts": {},
+  "humans": {
+    "h_68a16e6033d539": {
+      "author": "Simone Porreca <porrecasimone@gmail.com>"
+    }
+  }
+}
