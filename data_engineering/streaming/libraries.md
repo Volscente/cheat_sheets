@@ -33,3 +33,9 @@ rpk topic list
 # Inside a Docker command
 docker container exec -it redpanda-dev rpk topic list
 ```
+
+## Apache Beam
+
+### Introduction to Apache Beam
+
+Apache Beam is a unified model for defining both batch and streaming data-parallel processing pipelines
