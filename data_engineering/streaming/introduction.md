@@ -56,6 +56,14 @@ One technique to cope with time skeweness is "Windowing": chopping up a dataset 
 
 However this introduces some problem regarding the correctness and compelteness of the data inside each window. Maybe the series is not complete, or even not correct.
 
+There are 3 strategies for windowing:
+
+- **Fixed Window:** The segments have a fixed-size temporal length. The might be applied uniformly across the entire dataset (_aligned windows_) or might be dynamically adapted by key or partition (_unaligned windows_). For example we might want a different window size for the `user_id` and the `device_id`.
+- **Sliding Windows:** The segments are not only defined by a temporal length, but also by a period. If the period is less than the lenght, the windows overlap. If the period equals to the length, we have Fixed Windows. The Sliding Windows might be, as well as fixed windows, aligned or unaligned.
+- **Sessions:** The windows are dynamic and they are terminated by a gap of inactivity greater than some timeout. Very good for analysing user behaviour over time. Canonical example of unaligned windows.
+
+![Windowing Strategies](./images/windowing.png)
+
 ## Data Processing Patterns
 
 ### Data Processing
@@ -74,7 +82,7 @@ Users specify a map function that processes a key/value pair to generate a set o
 
 ### Unbounded Data
 
-#### Batch
+#### Batch Data
 
 The overall concept is to slicing up Unbounded Data into a collection of bounded datasets appropriated for the batch processing.
 
@@ -82,6 +90,15 @@ This can be achieved in two different ways:
 
 - **Fixed Windows** - Divide the dataset into fixed-size windows and process them. In most systems though, such approach suffers from the _Completeness_ problem. The problem is: Do I have 100% of the data that actually belongs to this specific time window, or is some of it still on the way? What if some of your events are delayed en route to the logs due to a network partition?
 - **Sessions** - Sessions are typically defined as periods of activity (e.g., for a specific user) terminated by a gap of inactivity. It another way of creating windows essentially. Maybe a little bit more sophisticated. However you might end up with a same session splitted across two batches.
+
+#### Streaming Data
+
+Such data are not just characterised by an infinite amount of data (unbounded), but also by data **highly unordered** with respect to even times and **varying event-time skew**. The last point implies that we can not just assume we'll always see most of the data for a given event time X within some constant epsilon of time Y. Maybe the last data for that event time X will come much later on in the future.
+
+Dealing with such data processing can be addressed with four approaches:
+
+- **Time-Agnostic:** Time is irrelevant here. It is data driven, basically a data delivery system. One example is a _Filtering_ system, where for example we filter only data relevant for a specific domain. Another example is the _Inner Joints_ where the system waits for two data packets from two different sources, and then emit the join of those packets. Time in both example is irrelevant, but they are still processing unbounded data.
+- **Approximation Algorithms:** They are used to retrieve answers from streaming unbounded data when have very limited amount of memory. One example is _Streaming K-Means_. Instead of loading an entire dataset into RAM and running k-means over multiple passes, the algorithm updates cluster centroids incrementally as each single event arrives, gradually forgetting older points (decay).
 
 ## Software and Libraries
 
