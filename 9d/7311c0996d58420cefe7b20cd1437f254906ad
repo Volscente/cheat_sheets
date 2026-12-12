@@ -1,0 +1,14 @@
+data_engineering/streaming/introduction.md
+  h_68a16e6033d539 59-66,85,94-102
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "9d7311c0996d58420cefe7b20cd1437f254906ad",
+  "prompts": {},
+  "humans": {
+    "h_68a16e6033d539": {
+      "author": "Simone Porreca <porrecasimone@gmail.com>"
+    }
+  }
+}
